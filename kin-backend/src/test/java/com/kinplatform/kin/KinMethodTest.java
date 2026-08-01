@@ -11,6 +11,10 @@ import com.kinplatform.kin.context.ExplorationPriority;
 import com.kinplatform.kin.context.ProjectContext;
 import com.kinplatform.kin.context.strategy.ConversationStrategist;
 import com.kinplatform.kin.context.strategy.DefaultExplorationStrategy;
+import com.kinplatform.kin.conversation.CommunicationMode;
+import com.kinplatform.kin.conversation.ConversationPhase;
+import com.kinplatform.kin.conversation.TurnConstraints;
+import com.kinplatform.kin.conversation.TurnDirective;
 import com.kinplatform.kin.event.DomainEvent;
 import com.kinplatform.kin.event.InMemoryDomainEventBus;
 import com.kinplatform.kin.event.QuestionGeneratedEvent;
@@ -145,6 +149,12 @@ class KinMethodTest {
             "Proyecto Test", "Descripción", "Software");
     }
 
+    private KinMethodCommand command(String message, TurnDirective directive) {
+        return new KinMethodCommand(
+            PROJECT_ID, USER_ID, message, List.of(),
+            "Proyecto Test", "Descripción", "Software", directive);
+    }
+
     private void stubNewContext() {
         when(contextRepository.findOrCreate(PROJECT_ID, "Proyecto Test", "Descripción", "Software"))
             .thenReturn(ProjectContext.fromProject("Proyecto Test", "Descripción", "Software"));
@@ -215,5 +225,36 @@ class KinMethodTest {
 
         verify(contextRepository).save(eq(PROJECT_ID), any(ProjectContext.class));
         assertFalse(eventBus.publishedEvents().isEmpty());
+    }
+
+    @Test
+    void execute_deberiaPropagarLaDirectivaDelComandoAlPrompt() {
+        stubNewContext();
+        when(aiResponder.respond(any(AIRequest.class))).thenReturn("¿Apuntás a empresas?");
+        var directive = new TurnDirective(
+            ConversationPhase.EXPLORATION, com.kinplatform.kin.decision.ConversationDecision.Action.ASK,
+            AnalyzedDimension.PROBLEM, CommunicationMode.QUESTION, TurnConstraints.question());
+
+        kinMethod.execute(command("hola", directive));
+
+        var captor = ArgumentCaptor.forClass(AIRequest.class);
+        verify(aiResponder).respond(captor.capture());
+        var prompt = captor.getValue().systemPrompt();
+        assertTrue(prompt.contains("## DIRECTIVA DE COMUNICACIÓN"));
+        assertTrue(prompt.contains(ConversationPhase.EXPLORATION.name()));
+        assertTrue(prompt.contains(CommunicationMode.QUESTION.name()));
+        assertTrue(prompt.contains(String.valueOf(TurnConstraints.QUESTION_MAX_LENGTH)));
+    }
+
+    @Test
+    void execute_sinDirectiva_deberiaMantenerElPromptSinDirectiva() {
+        stubNewContext();
+        when(aiResponder.respond(any(AIRequest.class))).thenReturn("¿Pregunta?");
+
+        kinMethod.execute(command("hola"));
+
+        var captor = ArgumentCaptor.forClass(AIRequest.class);
+        verify(aiResponder).respond(captor.capture());
+        assertFalse(captor.getValue().systemPrompt().contains("## DIRECTIVA DE COMUNICACIÓN"));
     }
 }
