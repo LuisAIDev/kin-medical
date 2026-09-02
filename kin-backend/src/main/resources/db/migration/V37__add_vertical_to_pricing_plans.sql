@@ -33,7 +33,7 @@ CREATE INDEX IF NOT EXISTS idx_pricing_plans_vertical_active
 -- ============================================================
 
 -- Plan Personal Free (3 triajes/mes gratis)
-INSERT INTO pricing_plans (id, name, description, price, currency, billing_period, features, is_popular, display_order, max_triages_per_month, trial_days, max_patients, triage_sharing, vertical, code, created_at, updated_at)
+INSERT INTO pricing_plans (id, name, description, price, currency, billing_period, features, is_popular, display_order, max_triages_per_month, trial_days, max_patients, triage_sharing, viability_scoring_detail, support_level, advanced_ai, pdf_export, is_active, vertical, code, created_at, updated_at)
 SELECT gen_random_uuid(),
        'Personal Free',
        'Plan gratuito para consultas de triaje ocasionales: 3 triajes por mes.',
@@ -47,6 +47,11 @@ SELECT gen_random_uuid(),
        NULL,                       -- trial_days
        NULL,                       -- max_patients
        FALSE,                      -- triage_sharing
+       'BASIC',                    -- viability_scoring_detail
+       'BASIC',                    -- support_level
+       FALSE,                      -- advanced_ai
+       FALSE,                      -- pdf_export
+       TRUE,                       -- is_active
        'SALUD_PERSONAL',           -- vertical
        'FREE',                     -- code
        NOW(),
@@ -54,7 +59,7 @@ SELECT gen_random_uuid(),
 WHERE NOT EXISTS (SELECT 1 FROM pricing_plans WHERE code = 'FREE' AND vertical = 'SALUD_PERSONAL');
 
 -- Plan Personal+ (ilimitado + PDF + compartir)
-INSERT INTO pricing_plans (id, name, description, price, currency, billing_period, features, is_popular, display_order, max_triages_per_month, trial_days, max_patients, triage_sharing, vertical, code, created_at, updated_at)
+INSERT INTO pricing_plans (id, name, description, price, currency, billing_period, features, is_popular, display_order, max_triages_per_month, trial_days, max_patients, triage_sharing, viability_scoring_detail, support_level, advanced_ai, pdf_export, is_active, vertical, code, created_at, updated_at)
 SELECT gen_random_uuid(),
        'Personal+',
        'Plan ilimitado para consultas de triaje frecuentes: triajes ilimitados al mes, PDF ilimitado y compartir informes.',
@@ -68,6 +73,11 @@ SELECT gen_random_uuid(),
        NULL,                       -- trial_days
        NULL,                       -- max_patients
        TRUE,                       -- triage_sharing
+       'BASIC',                    -- viability_scoring_detail
+       'BASIC',                    -- support_level
+       FALSE,                      -- advanced_ai
+       FALSE,                      -- pdf_export
+       TRUE,                       -- is_active
        'SALUD_PERSONAL',           -- vertical
        'PERSONAL_PLUS',            -- code
        NOW(),
@@ -75,7 +85,7 @@ SELECT gen_random_uuid(),
 WHERE NOT EXISTS (SELECT 1 FROM pricing_plans WHERE code = 'PERSONAL_PLUS' AND vertical = 'SALUD_PERSONAL');
 
 -- Plan Profesional Trial (30 días trial completo)
-INSERT INTO pricing_plans (id, name, description, price, currency, billing_period, features, is_popular, display_order, max_triages_per_month, trial_days, max_patients, triage_sharing, vertical, code, created_at, updated_at)
+INSERT INTO pricing_plans (id, name, description, price, currency, billing_period, features, is_popular, display_order, max_triages_per_month, trial_days, max_patients, triage_sharing, viability_scoring_detail, support_level, advanced_ai, pdf_export, is_active, vertical, code, created_at, updated_at)
 SELECT gen_random_uuid(),
        'Profesional Trial',
        'Trial gratuito de 30 días con acceso completo a todas las funcionalidades médicas.',
@@ -89,6 +99,11 @@ SELECT gen_random_uuid(),
        30,                         -- trial_days (30 días)
        NULL,                       -- max_patients
        TRUE,                       -- triage_sharing
+       'BASIC',                    -- viability_scoring_detail
+       'BASIC',                    -- support_level
+       FALSE,                      -- advanced_ai
+       FALSE,                      -- pdf_export
+       TRUE,                       -- is_active
        'SALUD_PROFESIONAL',        -- vertical
        'TRIAL',                    -- code
        NOW(),
@@ -96,7 +111,7 @@ SELECT gen_random_uuid(),
 WHERE NOT EXISTS (SELECT 1 FROM pricing_plans WHERE code = 'TRIAL' AND vertical = 'SALUD_PROFESIONAL');
 
 -- Plan Profesional (pago mensual)
-INSERT INTO pricing_plans (id, name, description, price, currency, billing_period, features, is_popular, display_order, max_triages_per_month, trial_days, max_patients, triage_sharing, vertical, code, created_at, updated_at)
+INSERT INTO pricing_plans (id, name, description, price, currency, billing_period, features, is_popular, display_order, max_triages_per_month, trial_days, max_patients, triage_sharing, viability_scoring_detail, support_level, advanced_ai, pdf_export, is_active, vertical, code, created_at, updated_at)
 SELECT gen_random_uuid(),
        'Profesional',
        'Plan mensual para médicos profesionales: acceso completo, Límite de pacientes propio configurado.',
@@ -110,6 +125,11 @@ SELECT gen_random_uuid(),
        NULL,                       -- trial_days
        100,                        -- max_patients (ejemplo: 100 pacientes propios)
        TRUE,                       -- triage_sharing
+       'BASIC',                    -- viability_scoring_detail
+       'BASIC',                    -- support_level
+       FALSE,                      -- advanced_ai
+       FALSE,                      -- pdf_export
+       TRUE,                       -- is_active
        'SALUD_PROFESIONAL',        -- vertical
        'PROFESSIONAL',             -- code
        NOW(),
