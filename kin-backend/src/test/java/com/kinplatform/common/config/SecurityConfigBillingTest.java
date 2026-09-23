@@ -68,27 +68,27 @@ class SecurityConfigBillingTest {
         when(fevRipsService.getStatus(id)).thenReturn(FevRipsInvoice.builder()
                 .id(id).status(FevRipsInvoice.InvoiceStatus.ACCEPTED).build());
 
-        mockMvc.perform(get("/api/v1/billing/fev-rips/{id}/status", id))
+        mockMvc.perform(get("/billing/fev-rips/{id}/status", id))
                 .andExpect(status().isOk());
     }
 
     @Test
     @WithMockUser(roles = "PATIENT")
     void billing_patient_isForbidden() throws Exception {
-        mockMvc.perform(get("/api/v1/billing/fev-rips/{id}/status", UUID.randomUUID()))
+        mockMvc.perform(get("/billing/fev-rips/{id}/status", UUID.randomUUID()))
                 .andExpect(status().isForbidden());
     }
 
     @Test
     @WithMockUser(roles = "FREE")
     void billing_userWithoutBillingRole_isForbidden() throws Exception {
-        mockMvc.perform(get("/api/v1/billing/fev-rips/{id}/status", UUID.randomUUID()))
+        mockMvc.perform(get("/billing/fev-rips/{id}/status", UUID.randomUUID()))
                 .andExpect(status().isForbidden());
     }
 
     @Test
     void billing_anonymous_isForbidden() throws Exception {
-        mockMvc.perform(get("/api/v1/billing/fev-rips/{id}/status", UUID.randomUUID()))
+        mockMvc.perform(get("/billing/fev-rips/{id}/status", UUID.randomUUID()))
                 .andExpect(status().isForbidden());
     }
 }
