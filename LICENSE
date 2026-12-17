@@ -63,6 +63,46 @@ Esta vía está pensada para:
 
 ---
 
+## Titularidad y licenciamiento
+
+El titular del proyecto conserva la titularidad de los derechos de autor y demás
+derechos de propiedad intelectual sobre los componentes propios de KIN. Las licencias
+descritas en este documento otorgan permisos de uso, estudio, modificación y
+distribución en los términos de cada vía —AGPL-3.0 o licencia comercial—, pero no
+constituyen una cesión ni transferencia de la propiedad del software, de su código
+fuente, de su arquitectura, de su documentación o de sus marcas.
+
+El uso del software por parte de un usuario final no le obliga a ceder sus propios
+derechos de autor ni la titularidad de sus desarrollos. Lo anterior no modifica las
+obligaciones que la AGPL-3.0 impone respecto de las obras derivadas que se distribuyan
+o se pongan a disposición de usuarios a través de una red. Las contribuciones al
+proyecto se rigen por [`CLA.md`](CLA.md), que es un acuerdo distinto del uso ordinario
+del software por usuarios finales.
+
+## Uso por instituciones de salud y organismos
+
+La vía AGPL-3.0 está disponible para hospitales públicos y privados, IPS, clínicas
+públicas y privadas, fundaciones sin ánimo de lucro, fundaciones que administren
+hospitales o clínicas, y organismos nacionales o internacionales de salud —incluida la
+OMS— que usen KIN Medical para su propia operación, siempre que cumplan las
+obligaciones de la AGPL-3.0. Estas instituciones no necesitan adquirir una licencia
+comercial para usar el software para sí mismas.
+
+La AGPL-3.0 permite usar, estudiar, modificar y distribuir el software. Si una
+institución modifica KIN Medical y lo ofrece como servicio en red a usuarios —por
+ejemplo, mediante un portal, una plataforma clínica o una API accesible por red—, la
+Sección 13 de la AGPL-3.0 exige que ofrezca a esos usuarios el código fuente
+correspondiente de la versión que está ejecutando, incluidos sus cambios, bajo la misma
+AGPL-3.0. Quien no pueda o no quiera cumplir esas obligaciones puede optar por la
+licencia comercial descrita en [`COMMERCIAL-LICENSE.md`](COMMERCIAL-LICENSE.md).
+
+Esta redacción no sustituye el texto íntegro de la AGPL-3.0 contenido en
+[`LICENSE-AGPL`](LICENSE-AGPL) ni el contrato comercial aplicable. El alcance por
+producto y carpeta se detalla en [`README-LICENSING.md`](README-LICENSING.md) y en la
+sección de licencia de [`README.md`](README.md).
+
+---
+
 ## Cómo elegir
 
 1. Si puede y quiere cumplir la AGPL-3.0, use la **Vía A**. No debe pagar ni pedir
