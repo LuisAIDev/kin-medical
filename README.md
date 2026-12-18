@@ -1991,6 +1991,12 @@ Más información:
 
 ---
 
+## Descargo de responsabilidad
+
+El uso de KIN Medical y la contratación de servicios de terceros (Render, Neon, AWS, Azure, GCP, Stripe, DeepSeek, proveedores SMTP/correo y otros) se rigen por [`BILLING-DISCLAIMER.md`](BILLING-DISCLAIMER.md). El Titular no paga, no administra ni responde por cuentas, consumos, facturas o credenciales de terceros; cada usuario o despliegue debe usar sus propias cuentas y credenciales (BYOK). El software se entrega "tal cual", sin garantías, y con las exclusiones y limitaciones de responsabilidad de las secciones 15 y 16 de la AGPL-3.0 ([`LICENSE`](LICENSE)); consulte también [`COMMERCIAL-LICENSE.md`](COMMERCIAL-LICENSE.md).
+
+---
+
 <div align="center">
 
 **KIN — Knowledge, Innovation & Navigation.**

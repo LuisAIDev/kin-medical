@@ -12,6 +12,10 @@ adelante, "la Marca").
 Titular de la Marca: **Luis Orlando Guerra González** (persona natural), en adelante
 "el Titular".
 
+**Repositorios canónicos:**
+- KIN Medical: [https://github.com/LuisAIDev/kin-medical](https://github.com/LuisAIDev/kin-medical)
+- Proyecto KIN: [https://github.com/LuisAIDev/kin-platform](https://github.com/LuisAIDev/kin-platform)
+
 ---
 
 ## 1. Principio general
@@ -20,6 +24,9 @@ Las licencias de código (AGPL-3.0 y comercial) **no otorgan** derechos sobre la
 El uso de la Marca se rige por este documento. Su objetivo es que el público distinga
 el proyecto original de versiones modificadas y que nadie se atribuya una autoría o
 respaldo que no tiene.
+
+Nadie puede usar "KIN", "KIN Medical" ni el logo de forma que sugiera afiliación,
+patrocinio o respaldo oficial del Titular o del proyecto oficial.
 
 ---
 
@@ -32,11 +39,12 @@ Usted **puede**, sin pedir permiso:
 2. **Redistribuir copias sin modificar** del proyecto original usando su nombre,
    siempre que mantenga los avisos de licencia y no sugiera ser el proyecto oficial.
 3. **Describir un fork** con la fórmula **"basado en KIN Medical"** o "derivado de KIN
-   Medical", aclarando de forma visible que **no es el proyecto oficial**.
-4. Usar la Marca en **enlaces** al repositorio original.
+   Medical", aclarando de forma visible que **NO es el proyecto oficial** y enlazando
+   al repositorio canónico.
+4. Usar la Marca en **enlaces** al repositorio canónico.
 
-En todos los casos, el uso debe ser **veraz, no engañoso** y no debe sugerir patrocinio
-o respaldo del Titular.
+En todos los casos, el uso debe ser **veraz, no engañoso** y no debe sugerir
+afiliación, patrocinio, respaldo o aprobación del Titular.
 
 ---
 
@@ -44,43 +52,69 @@ o respaldo del Titular.
 
 Requieren permiso expreso y por escrito del Titular:
 
-1. Usar la Marca en el **nombre de un producto, servicio o empresa**.
-2. Usar la Marca en un **nombre de dominio**, subdominio, cuenta de redes sociales o
-   nombre de paquete que pueda confundirse con el oficial.
-3. Usar **logotipos o elementos visuales** de la Marca, más allá de reproducirlos tal
+1. Usar la Marca en el **nombre de una empresa, producto, servicio, aplicación,
+   paquete, contenedor, repositorio, evento o cuenta** que pueda confundirse con el
+   proyecto oficial.
+2. Usar la Marca en un **nombre de dominio, subdominio, cuenta de redes sociales o
+   nombre de paquete** que pueda confundirse con el oficial.
+3. Usar la Marca en **cuentas cloud** (por ejemplo, AWS, Azure, GCP, Render, Neon,
+   Vercel o Stripe), organizaciones, proyectos, credenciales o recursos de terceros.
+4. Usar la Marca en **solicitudes de créditos, patrocinios, subvenciones, programas
+   para startups, partnerships, certificaciones o licitaciones** presentadas ante
+   proveedores, fondos, instituciones o terceros.
+5. Usar **logotipos o elementos visuales** de la Marca, más allá de reproducirlos tal
    cual en una copia sin modificar.
-4. **Modificar** o crear variantes de la Marca.
-5. Cualquier uso que sugiera que una **versión modificada es oficial** o está
-   respaldada por el Titular.
-6. Usos **comerciales** de la Marca (publicidad, materiales de venta) sin contrato.
+6. **Modificar** o crear variantes de la Marca.
+7. Cualquier uso que sugiera que una **versión modificada es oficial** o está
+   afiliada, patrocinada o respaldada por el Titular.
+8. Usos **comerciales** de la Marca (publicidad, materiales de venta) sin contrato.
 
 ---
 
-## 4. Reglas para forks y versiones modificadas
+## 4. Reglas para forks, versiones modificadas y despliegues
 
-Si distribuye una versión modificada de KIN Medical:
+Si distribuye, modifica o despliega una versión de KIN Medical:
 
 1. **Cámbiele el nombre** y retire la Marca del nombre del producto, salvo el uso
    descriptivo "basado en KIN Medical".
-2. **No** use el logotipo oficial como imagen de su versión modificada.
-3. **Aclare** de forma visible que su versión **no es la oficial** y que no está
-   respaldada por el Titular.
-4. Puede conservar la atribución al proyecto original conforme a la licencia aplicable.
+2. **No** use el logotipo oficial como imagen de su versión modificada ni como
+   identidad de su despliegue.
+3. **Aclare de forma visible y destacada** que su versión **NO es el proyecto oficial
+   de KIN Medical**, que **no está afiliada, patrocinada ni respaldada** por el
+   Titular, y **enlace al repositorio canónico**.
+4. **No** use la Marca en el nombre de su empresa, producto, dominio, cuenta cloud ni
+   en solicitudes de créditos o patrocinios sin autorización escrita.
+5. Puede conservar la atribución al proyecto original conforme a la licencia aplicable.
 
-Estas reglas protegen a hospitales y pacientes: un despliegue no oficial no debe
-confundirse con el proyecto mantenido por el Titular.
+Estas reglas protegen a hospitales, profesionales de la salud y pacientes: un
+despliegue no oficial no debe confundirse con el proyecto mantenido por el Titular.
 
 ---
 
 ## 5. Uso prohibido
 
-- Sugerir falsamente patrocinio, afiliación o respaldo del Titular.
+- Sugerir falsamente afiliación, patrocinio, respaldo o aprobación del Titular.
+- Usar "KIN", "KIN Medical" o el logo de forma que induzca a error sobre el origen o
+  el carácter oficial del producto o despliegue.
+- Usar la Marca en el nombre de una empresa, producto, dominio, cuenta cloud o en
+  solicitudes de créditos o patrocinios sin autorización escrita.
 - Usar la Marca de forma que dañe su reputación o induzca a error.
-- Registrar como marca, dominio o identificador social un signo confundible con la Marca.
+- Registrar como marca, razón social, dominio, cuenta cloud o identificador social un
+  signo confundible con la Marca.
 
 ---
 
-## 6. Contacto
+## 6. Acciones por uso indebido
+
+El uso no autorizado o indebido de la Marca faculta al Titular para ejercer las
+acciones legales que correspondan, incluidas, según el caso, acciones de cese,
+retirada de contenidos o productos, oposición a registros, reclamación de daños y
+perjuicios y cualquier otra medida permitida por la ley aplicable. La falta de
+ejercicio inmediato de una acción no constituye renuncia ni autorización tácita.
+
+---
+
+## 7. Contacto
 
 Para solicitar autorización de uso de la Marca:
 
