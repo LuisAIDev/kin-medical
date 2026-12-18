@@ -18,7 +18,7 @@ COPY kin-license-generator/src kin-license-generator/src
 RUN mvn -B -q -pl kin-backend -am package -DskipTests
 
 # Runtime
-FROM eclipse-temurin:17-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 WORKDIR /app
 COPY --from=build /app/kin-backend/target/*.jar app.jar
 RUN addgroup -S app && adduser -S app -G app
