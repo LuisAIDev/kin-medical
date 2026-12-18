@@ -1,3 +1,9 @@
+## Desacoplamiento de `platform.*` (ADR-042)
+
+> ADR-042 (arquitectura compartida Medical ↔ Empresas) está documentada en el repositorio histórico kin-platform. KIN Medical está en proceso de desacoplar el subconjunto de platform.* que aún requiere.
+
+---
+
 ### TD-API-1 (CRÍTICO): 17 controllers con `/api/v1` en `@RequestMapping`
 - **Prioridad**: CRÍTICA (bloquea ventas a IPS — HCE no funciona en producción).
 - **Controllers afectados** (el `context-path` ya es `/api/v1`, por lo que el prefijo se duplica a `/api/v1/api/v1/...`):
