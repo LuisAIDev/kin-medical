@@ -1,4 +1,4 @@
-# Guía de Monitoreo — KIN Platform
+# Guía de Monitoreo — KIN Medical
 
 ## Endpoints de observabilidad
 

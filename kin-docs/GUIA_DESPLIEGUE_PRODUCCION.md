@@ -1,4 +1,4 @@
-# Guía de Despliegue en Producción — KIN Platform
+# Guía de Despliegue en Producción — KIN Medical
 
 ## Arquitectura objetivo
 
@@ -32,7 +32,7 @@
 | `APP_MAIL_ENABLED` | Sí | `true` en prod; configurar SMTP |
 | `KIN_HEALTH_TELEMEDICINE_CRYPTO_SECRET` | Sí | Clave AES/GCM para mensajes. Generar: `openssl rand -hex 32` |
 | `KIN_HEALTH_TRIAGE_CATALOG_CACHE_ENABLED` | No | `true` (default) |
-| `ALLOWED_ORIGINS` | Sí | `https://kin-platform.com` (siempre garantizado por código) |
+| `ALLOWED_ORIGINS` | Sí | `https://www.kin-platform-medical.com` (dominio médico garantizado por código) |
 
 ## 4. Desplegar el backend (Render)
 

@@ -58,7 +58,7 @@ public class SmtpEmailSender implements EmailSender {
     @Value("${app.mail.from:}")
     private String from;
 
-    @Value("${app.mail.from-name:KIN Platform}")
+    @Value("${app.mail.from-name:KIN Medical}")
     private String fromName;
 
     @Value("${spring.mail.host:}")
@@ -220,12 +220,12 @@ public class SmtpEmailSender implements EmailSender {
                 "appointment-reminder",
                 to,
                 patientName,
-                "https://kin-platform.com/dashboard/patient/schedule",
-                "Recordatorio de tu cita en KIN Salud",
+                "https://www.kin-platform-medical.com/dashboard/patient/schedule",
+                "Recordatorio de tu cita en KIN Medical",
                 "Hola " + patientName + ",\n\n"
                         + "Tienes una cita confirmada con " + physicianName + " el " + scheduledAtText + ".\n\n"
-                        + "Puedes ver y gestionar tu cita en tu panel de KIN Salud:\n"
-                        + "https://kin-platform.com/dashboard/patient/schedule\n\n"
+                        + "Puedes ver y gestionar tu cita en tu panel de KIN Medical:\n"
+                        + "https://www.kin-platform-medical.com/dashboard/patient/schedule\n\n"
                         + "Si no puedes asistir, cancela o reprograma con anticipación.");
     }
 
@@ -246,7 +246,7 @@ public class SmtpEmailSender implements EmailSender {
                 "institutional-inquiry-autoreply",
                 to,
                 contactName,
-                "https://kin-platform.com/clinicas/beta",
+                "https://www.kin-platform-medical.com/clinicas/beta",
                 "Hemos recibido tu solicitud — KIN Medical Beta",
                 "Hola " + contactName + ",\n\n"
                         + "Hemos recibido tu solicitud de acceso al programa Beta de KIN Medical "

@@ -1,7 +1,7 @@
 # Smoke test para KIN Billing (Dia 9)
 # Uso: pwsh kin-backend/smoke-test.ps1
 $BaseUrl = "https://kin-backend-lwmy.onrender.com/api/v1"
-$FrontUrl = "https://kin-platform.com"
+$FrontUrl = "https://www.kin-platform-medical.com"
 
 Write-Output "=== Smoke Test KIN Billing ==="
 

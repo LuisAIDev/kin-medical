@@ -2,7 +2,7 @@
 
 ## Resumen
 
-Esta guía describe el sistema de planes de pago para pacientes en la vertical SALUD_PERSONAL de KIN Platform.
+Esta guía describe el sistema de planes de pago para pacientes en la vertical SALUD_PERSONAL de KIN Medical.
 
 ## Planes Disponibles
 
@@ -92,4 +92,4 @@ Sí, puedes actualizar de Free a Personal+ en cualquier momento. El cambio es in
 En el dashboard de paciente (`/dashboard/patient/health`) verás una barra de progreso con "Almacenamiento: X MB / Y MB"
 
 ## Soporte
-Para dudas sobre facturación o planes: soporte@kin-platform.com
+Para dudas sobre facturación o planes: soporte@kin-platform-medical.com

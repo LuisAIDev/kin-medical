@@ -165,7 +165,7 @@ export default function DocumentAnalysisPdfButton({
     doc.setFont("helvetica", "bold");
     doc.setFontSize(22);
     doc.setTextColor(26, 26, 26);
-    doc.text(sanitizeForPdf("KIN Salud"), MARGIN_LEFT, 18);
+    doc.text(sanitizeForPdf("KIN Medical"), MARGIN_LEFT, 18);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
     doc.setTextColor(107, 114, 128);
@@ -293,7 +293,7 @@ export default function DocumentAnalysisPdfButton({
       doc.setFont("helvetica", "normal");
       doc.setFontSize(7);
       doc.setTextColor(156, 163, 175);
-      doc.text(sanitizeForPdf("Generado por KIN Platform — Knowledge, Innovation & Navigation"), MARGIN_LEFT, PAGE_HEIGHT - 8);
+      doc.text(sanitizeForPdf("Generado por KIN Medical — Knowledge, Innovation & Navigation"), MARGIN_LEFT, PAGE_HEIGHT - 8);
       doc.text(sanitizeForPdf(`Página ${i} de ${totalPages}  •  ${reportDate}`), PAGE_WIDTH - MARGIN_RIGHT, PAGE_HEIGHT - 8, { align: "right" });
     }
 

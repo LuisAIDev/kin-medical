@@ -197,7 +197,7 @@ function PolicyContent({ policy }: { policy: PrivacyPolicyData }) {
           <p className="text-medical-700">
             Para ejercer tus derechos o consultas sobre esta política, contacta a nuestro Delegado de Protección de Datos:
           </p>
-          <p className="mt-2 font-mono text-medical-700">privacidad@kin-platform.com</p>
+          <p className="mt-2 font-mono text-medical-700">privacidad@kin-platform-medical.com</p>
         </div>
       </main>
 

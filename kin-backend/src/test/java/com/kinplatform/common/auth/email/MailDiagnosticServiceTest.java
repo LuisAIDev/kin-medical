@@ -22,13 +22,13 @@ class MailDiagnosticServiceTest {
         ReflectionTestUtils.setField(service, "username", "user@kin.com");
         ReflectionTestUtils.setField(service, "password", "secret");
         ReflectionTestUtils.setField(service, "smtpAuth", true);
-        ReflectionTestUtils.setField(service, "from", "hola@kin-platform.com");
-        ReflectionTestUtils.setField(service, "fromName", "KIN Platform");
+        ReflectionTestUtils.setField(service, "from", "hola@kin-platform-medical.com");
+        ReflectionTestUtils.setField(service, "fromName", "KIN Medical");
     }
 
     @Test
     void maskEmail_deberiaEnmascararLocalPart() {
-        assertEquals("h**a@kin-platform.com", MailDiagnosticService.maskEmail("hola@kin-platform.com"));
+        assertEquals("h**a@kin-platform-medical.com", MailDiagnosticService.maskEmail("hola@kin-platform-medical.com"));
         assertEquals("**@kin.com", MailDiagnosticService.maskEmail("ab@kin.com"));
         assertEquals("(sin configurar)", MailDiagnosticService.maskEmail(null));
     }
@@ -40,7 +40,7 @@ class MailDiagnosticServiceTest {
         assertFalse(result.connected());
         assertNotNull(result.connectionError());
         assertEquals("127.0.0.1", result.config().get("host"));
-        assertEquals("h**a@kin-platform.com", result.config().get("from"));
+        assertEquals("h**a@kin-platform-medical.com", result.config().get("from"));
         assertEquals("u***m", result.config().get("username"));
         assertFalse(result.testEmailSent());
         assertFalse(result.logs().isEmpty());

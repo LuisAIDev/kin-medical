@@ -30,7 +30,8 @@ class SecurityConfigCorsTest {
         assertNotNull(cors);
         assertTrue(cors.getAllowedOriginPatterns().contains("http://localhost:3000"));
         assertTrue(cors.getAllowedOriginPatterns().contains("https://kin-frontend.onrender.com"));
-        assertTrue(cors.getAllowedOriginPatterns().contains("https://kin-platform.com"));
+        assertTrue(cors.getAllowedOriginPatterns().contains("https://www.kin-platform-medical.com"));
+        assertTrue(cors.getAllowedOriginPatterns().contains("https://kin-platform-medical.com"));
         assertTrue(cors.getAllowCredentials());
         assertTrue(cors.getAllowedMethods().contains("OPTIONS"));
         assertTrue(cors.getAllowedHeaders().contains("*"));
@@ -48,6 +49,7 @@ class SecurityConfigCorsTest {
         var source = config.corsConfigurationSource();
         var cors = source.getCorsConfiguration(new MockHttpServletRequest());
 
-        assertTrue(cors.getAllowedOriginPatterns().contains("https://kin-platform.com"));
+        assertTrue(cors.getAllowedOriginPatterns().contains("https://www.kin-platform-medical.com"));
+        assertTrue(cors.getAllowedOriginPatterns().contains("https://kin-platform-medical.com"));
     }
 }

@@ -177,7 +177,7 @@ export default function PhysicianRegisterForm() {
       <ConsentCheckbox
         checked={consent}
         onChange={setConsent}
-        text="Acepto los términos de uso de KIN Platform para profesionales de salud y confirmo que la información proporcionada (incluyendo mi cédula profesional) es veraz, conforme a la política de privacidad de KIN."
+        text="Acepto los términos de uso de KIN Medical para profesionales de salud y confirmo que la información proporcionada (incluyendo mi cédula profesional) es veraz, conforme a la política de privacidad de KIN Medical."
       />
 
       <button

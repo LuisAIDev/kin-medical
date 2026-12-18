@@ -1,10 +1,10 @@
 # ============================================================
-# KIN Platform — DEV profile (PostgreSQL local en vez de H2)
+# KIN Medical — DEV profile (PostgreSQL local en vez de H2)
 # ============================================================
 # Sustituye a H2 como base de desarrollo (H2-2). Todas las credenciales
 # llegan por variables de entorno; nunca se versionan.
 #
-# Por defecto apunta al servicio `postgres-db` de docker-compose.yml
+# Por defecto apunta al servicio `postgres` de docker-compose.onpremise.yml
 # (localhost:5432, db kin_platform, user kin_admin). Ejemplo:
 #   docker compose up -d postgres-db     (usa POSTGRES_PASSWORD del .env)
 #   export DATABASE_PASSWORD=$POSTGRES_PASSWORD

@@ -1,5 +1,5 @@
 # ============================================================
-# KIN Platform — Despliegue ON-PREMISE (hospital / IPS)
+# KIN Medical — Despliegue ON-PREMISE (hospital / IPS)
 # ============================================================
 # Topología:
 #   kin_edge (bridge)     : caddy  <->  frontend  <->  backend

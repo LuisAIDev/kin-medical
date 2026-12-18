@@ -41,7 +41,7 @@ class MailDiagnosticControllerTest {
                                 "port",
                                 587,
                                 "from",
-                                "h**a@kin-platform.com",
+                                "h**a@kin-platform-medical.com",
                                 "smtpAuth",
                                 true),
                         true,
@@ -55,17 +55,17 @@ class MailDiagnosticControllerTest {
                 .andExpect(jsonPath("$.connected").value(true))
                 .andExpect(jsonPath("$.testEmailSent").value(true))
                 .andExpect(jsonPath("$.config.host").value("smtp-relay.brevo.com"))
-                .andExpect(jsonPath("$.config.from").value("h**a@kin-platform.com"))
+                .andExpect(jsonPath("$.config.from").value("h**a@kin-platform-medical.com"))
                 .andExpect(jsonPath("$.logs[0]").value("Conexión SMTP OK a smtp-relay.brevo.com:587"));
     }
 
     @Test
     void diagnostic_conDestinatario_deberiaPasarloAlServicio() throws Exception {
-        when(mailDiagnosticService.diagnose("test@kin-platform.com"))
+        when(mailDiagnosticService.diagnose("test@kin-platform-medical.com"))
                 .thenReturn(new MailDiagnosticService.DiagnosticResult(
                         Map.of("enabled", false), false, "Connection refused", false, null, List.of()));
 
-        mockMvc.perform(get("/admin/health/email/diagnostic").param("to", "test@kin-platform.com"))
+        mockMvc.perform(get("/admin/health/email/diagnostic").param("to", "test@kin-platform-medical.com"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.connected").value(false))
                 .andExpect(jsonPath("$.connectionError").value("Connection refused"));

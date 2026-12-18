@@ -3,7 +3,7 @@
 const FEEDBACK_URL = process.env.NEXT_PUBLIC_FEEDBACK_URL;
 
 export default function FeedbackButton({ label = "Enviar feedback" }: { label?: string }) {
-  const href = FEEDBACK_URL && FEEDBACK_URL.length > 0 ? FEEDBACK_URL : "mailto:soporte@kin-platform.com?subject=Feedback%20piloto%20KIN%20Health";
+  const href = FEEDBACK_URL && FEEDBACK_URL.length > 0 ? FEEDBACK_URL : "mailto:soporte@kin-platform-medical.com?subject=Feedback%20piloto%20KIN%20Health";
 
   return (
     <a

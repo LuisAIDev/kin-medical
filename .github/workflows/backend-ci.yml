@@ -5,15 +5,15 @@ on:
     branches: [main]
     paths:
       - "kin-backend/**"
-      - "kin-database/**"
-      - "docker-compose.yml"
+      - "kin-license-generator/**"
+      - "pom.xml"
       - ".github/workflows/backend-ci.yml"
   pull_request:
     branches: [main]
     paths:
       - "kin-backend/**"
-      - "kin-database/**"
-      - "docker-compose.yml"
+      - "kin-license-generator/**"
+      - "pom.xml"
       - ".github/workflows/backend-ci.yml"
 
 permissions:

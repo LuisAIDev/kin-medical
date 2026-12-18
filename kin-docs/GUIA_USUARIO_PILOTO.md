@@ -82,5 +82,5 @@ botón **"Dar feedback"** que abre el formulario de comentarios del piloto.
 
 | Canal | Contacto |
 |-------|----------|
-| Soporte técnico | soporte@kin-platform.com |
+| Soporte técnico | soporte@kin-platform-medical.com |
 | Emergencia médica | Llama a urgencias de tu región (no uses la plataforma) |

@@ -61,7 +61,7 @@ public interface EmailSender {
      * Notificación interna cuando una IPS/clínica solicita acceso al programa
      * Beta (formulario público de la landing).
      *
-     * @param to      destinatario interno (contacto@kin-platform.com)
+     * @param to      destinatario interno (contacto@kin-platform-medical.com)
      * @param summary resumen de la solicitud (datos del lead)
      */
     void sendInstitutionalInquiryNotification(String to, String summary);

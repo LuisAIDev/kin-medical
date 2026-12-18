@@ -1,5 +1,5 @@
 # ============================================================
-# KIN Platform — ON-PREMISE profile (hospital / IPS)
+# KIN Medical — ON-PREMISE profile (hospital / IPS)
 # ============================================================
 # Perfil de despliegue dentro de la infraestructura del hospital.
 # Extiende `prod` (validación de esquema, cookies seguras, mail fail-fast)

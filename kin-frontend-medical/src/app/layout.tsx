@@ -40,9 +40,9 @@ export const metadata: Metadata = {
     "Colombia",
     "Latinoamérica",
   ],
-  authors: [{ name: "KIN Platform", url: "https://kin-platform.com" }],
-  creator: "KIN Platform",
-  publisher: "KIN Platform",
+  authors: [{ name: "KIN Medical", url: "https://kin-platform-medical.com" }],
+  creator: "KIN Medical",
+  publisher: "KIN Medical",
   category: "Salud",
   alternates: {
     canonical: "/",

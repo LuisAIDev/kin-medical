@@ -342,7 +342,7 @@ Equipo KIN Medical
 - ⚠️ **Prueba manual de registro:** Recomendado hacer registro completo en producción para validar todo el flujo
 
 ### 7.3 Próximos Pasos Post-Lanzamiento
-- [ ] Rediseño de KIN Empresas (`kin-frontend`) para consistencia visual
+- [ ] Rediseño de la identidad visual de KIN Medical para consistencia en todos los canales
 - [ ] Mejoras UX en dashboard del paciente y portal médico
 - [ ] Extensión a Instagram/Facebook Ads
 - [ ] Campaña de PR con medios de salud en Colombia

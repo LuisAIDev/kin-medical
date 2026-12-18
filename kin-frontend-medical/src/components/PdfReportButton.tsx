@@ -217,7 +217,7 @@ export default function PdfReportButton({ project, messages }: Props) {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(7);
     doc.setTextColor(156, 163, 175);
-    doc.text("Generado por KIN Platform — Knowledge, Innovation & Navigation", ml, fy + 5);
+    doc.text("Generado por KIN Medical — Knowledge, Innovation & Navigation", ml, fy + 5);
     doc.text(reportDate, pw - mr, fy + 5, { align: "right" });
 
     doc.save(`KIN_Reporte_${project.title.replace(/\s+/g, "_")}.pdf`);

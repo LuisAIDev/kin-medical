@@ -1,8 +1,8 @@
 # ============================================================
-# KIN Platform — STAGING profile (activación controlada de fuentes externas)
+# KIN Medical — STAGING profile (activación controlada de fuentes externas)
 # ============================================================
 # Este perfil habilita KNOWLEDGE_EXTERNAL_ENABLED=true SOLO en un entorno de
-# pruebas/local/staging. NUNCA usar en producción (kin-platform.com): la
+# pruebas/local/staging. NUNCA usar en producción (kin-platform-medical.com): la
 # activación en producción exige revisión y aprobación explícita del plan de
 # despliegue (ver README -> Conocimiento externo y ADR-021/ADR-023).
 #

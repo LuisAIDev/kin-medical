@@ -6,11 +6,11 @@ import java.util.Set;
 /**
  * @deprecated Esta clase se mantiene solo como referencia histórica.
  * El aislamiento por plataforma fue removido porque:
- * - Los frontends están completamente separados (kin-platform.com vs kin-platform-medical.com).
+ * - Frontend médico separado en kin-platform-medical.com.
  * - Las reglas de negocio (ADR-039/040) permiten capacidades cruzadas.
  * - La seguridad real está en {@code physician_verification_status} y {@code health_data_consent}.
  *
- * <p>Ver: docs/adr/ADR-042_SHARED_BACKEND_MULTI_FRONTEND.md.</p>
+ * <p>Ver: kin-docs/adr/ (ADR-042, pendiente de publicar en este repositorio).</p>
  */
 @Deprecated
 public final class PlatformAccess {

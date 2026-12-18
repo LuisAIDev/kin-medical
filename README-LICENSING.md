@@ -12,16 +12,16 @@ KIN Medical es de **código abierto con licenciamiento dual**. Usted elige una v
 
 | Vía | Licencia | Para quién | Costo |
 |---|---|---|---|
-| **A** | AGPL-3.0 | Salud pública, hospitales, clínicas, gobiernos, academia, ONG y todo uso que cumpla la AGPL | **Gratis** |
-| **B** | Comercial | Proveedores que venden, alojan (SaaS) o embeben KIN sin publicar sus cambios | **Contrato comercial** |
+| **A** | AGPL-3.0 | Hospitales, clínicas, IPS, gobiernos, academia, ONG y todo uso que cumpla la AGPL | **Gratis** |
+| **B** | Comercial | Proveedores que venden, alojan (SaaS) o embeben KIN Medical sin publicar sus cambios | **Contrato comercial** |
 
 - **Vía A (AGPL-3.0):** incluye la obligación del §13 (ofrecer el código fuente a los
   usuarios si se ofrece como servicio en red).
 - **Vía B (comercial):** alternativa contractual para quien no puede o no quiere cumplir
   la AGPL. No transfiere copyright ni marca.
 
-> Un hospital o clínica que usa KIN **para sí mismo** no necesita licencia comercial:
-> le basta cumplir la AGPL-3.0.
+> Un hospital o clínica que usa KIN Medical **para sí mismo** no necesita licencia
+> comercial: le basta cumplir la AGPL-3.0.
 
 ---
 
@@ -31,44 +31,42 @@ KIN Medical es de **código abierto con licenciamiento dual**. Usted elige una v
 |---|---|
 | [`LICENSE`](LICENSE) | Mapa del modelo dual y cómo elegir |
 | [`LICENSE-AGPL`](LICENSE-AGPL) | Texto íntegro oficial de la AGPL-3.0 |
+| [`LICENSE-HISTORY.md`](LICENSE-HISTORY.md) | Historia de licencias y separación del repositorio |
 | [`COMMERCIAL-LICENSE.md`](COMMERCIAL-LICENSE.md) | Quién necesita licencia comercial y qué otorga |
 | [`NOTICE`](NOTICE) | Atribución de componentes de terceros y sus licencias |
 | [`TRADEMARK-POLICY.md`](TRADEMARK-POLICY.md) | Uso de la marca "KIN" y de los forks |
+| [`BILLING-DISCLAIMER.md`](BILLING-DISCLAIMER.md) | Descargo sobre facturación y servicios de terceros |
 | [`CLA.md`](CLA.md) | Acuerdo de licencia de colaborador (relicenciamiento) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Cómo contribuir (CLA + DCO) |
 | [`SECURITY.md`](SECURITY.md) | Divulgación responsable de vulnerabilidades |
 
-> `LICENSE-PROPRIETARY.md` se conserva **solo como referencia histórica** y está
-> **OBSOLETO**. No rige el uso actual del proyecto.
-
 ---
 
-## 3. Alcance de licencias por producto y carpeta
+## 3. Alcance de licencias por carpeta y componente
 
-KIN Medical y KIN Empresas comparten repositorio y algunos componentes técnicos y de
-backend. El alcance se determina por producto y, cuando aplique, por carpeta o módulo:
+KIN Medical está compuesto por el backend médico, el frontend médico y los módulos
+compartidos necesarios para su compilación y operación:
 
-| Ruta / componente | Producto o contexto | Licencia |
+| Ruta / componente | Contexto | Licencia |
 |---|---|---|
-| `kin-frontend-medical/` | KIN Medical | AGPL-3.0, con alternativa comercial |
-| `com.kinplatform.kin.health.*` | KIN Medical (módulos clínicos) | AGPL-3.0, con alternativa comercial |
-| `com.kinplatform.kin.medical.*` | KIN Medical (módulos médicos/IPS) | AGPL-3.0, con alternativa comercial |
-| `com.kinplatform.kin.interop.*` | KIN Medical (interoperabilidad FHIR/IHCE) | AGPL-3.0, con alternativa comercial |
-| `kin-frontend/` | KIN Empresas | Licencia comercial/propietaria |
-| `com.kinplatform.platform.*` | KIN Empresas | Licencia comercial/propietaria |
-| `kin-license-generator/` | Generador de licencias | Licencia comercial/propietaria |
-| `com.kinplatform.common.*` | Componentes compartidos | Licencia del producto en el que se distribuyen o despliegan |
-| `kin-database/` | Esquema e inicialización de base de datos | Licencia del producto en el que se distribuyen o despliegan |
-| `kin-docs/`, `docs/` | Documentación | Licencia del producto en el que se distribuyen o despliegan |
-| `config/`, `scripts/` | Configuración y operación | Licencia del producto en el que se distribuyen o despliegan |
+| `kin-frontend-medical/` | KIN Medical (frontend) | AGPL-3.0, con alternativa comercial |
+| `com.kinplatform.kin.*` | KIN Medical (módulos clínicos, médicos e interoperabilidad) | AGPL-3.0, con alternativa comercial |
+| `com.kinplatform.common.*` | KIN Medical (componentes compartidos del backend) | AGPL-3.0, con alternativa comercial |
+| `kin-license-generator/` | KIN Medical (generación de licencias) | AGPL-3.0, con alternativa comercial |
+| `kin-backend/`, `kin-docs/`, `docs/` | KIN Medical (backend y documentación) | AGPL-3.0, con alternativa comercial |
+
+**Subconjunto `platform.*`:** el subconjunto `platform.*` incluido (engines
+reporting/scoring/enterprise) se conserva por dependencia técnica de compilación; está
+bajo AGPL-3.0 por herencia de v1.0.0 y será refactorizado en futuras versiones.
 
 La vía comercial de KIN Medical se documenta en
-[`COMMERCIAL-LICENSE.md`](COMMERCIAL-LICENSE.md). El uso comercial/propietario de KIN
-Empresas se rige por los términos que el titular establezca por escrito. Los
-componentes compartidos no cambian de licencia por estar en el mismo repositorio: se
-rigen por la licencia del producto en el que se distribuyen o despliegan. En caso de
-duda sobre un componente concreto, prevalece la documentación específica del componente
-y, en su defecto, la calificación expresa del titular.
+[`COMMERCIAL-LICENSE.md`](COMMERCIAL-LICENSE.md). Los componentes compartidos no cambian
+de licencia por estar en el mismo repositorio. En caso de duda sobre un componente
+concreto, prevalece la documentación específica del componente y, en su defecto, la
+calificación expresa del titular.
+
+La historia de la licencia y el alcance de versiones anteriores están en
+[`LICENSE-HISTORY.md`](LICENSE-HISTORY.md).
 
 ---
 
@@ -87,6 +85,7 @@ usuarias y no asume responsabilidad operativa, de disponibilidad, de seguridad, 
 cumplimiento normativo ni responsabilidad médica sobre despliegues realizados por
 terceros, salvo que exista un contrato de servicios separado y firmado por escrito. Lo
 anterior se alinea con la exclusión de garantías de la AGPL-3.0 y de
+[`BILLING-DISCLAIMER.md`](BILLING-DISCLAIMER.md) y
 [`COMMERCIAL-LICENSE.md`](COMMERCIAL-LICENSE.md).
 
 ---
@@ -119,11 +118,11 @@ plan del proyecto.
 
 ## 7. Preguntas frecuentes
 
-**¿Puedo usar KIN en mi hospital gratis?**
+**¿Puedo usar KIN Medical en mi hospital gratis?**
 Sí, bajo AGPL-3.0, cumpliendo sus obligaciones (incluido publicar cambios y, si aplica
 el §13, ofrecer el código a los usuarios del servicio).
 
-**¿Puedo vender un SaaS basado en KIN sin publicar mi código?**
+**¿Puedo vender un SaaS basado en KIN Medical sin publicar mi código?**
 No bajo AGPL-3.0. Necesita una licencia comercial (Vía B).
 
 **¿Puedo hacer un fork y publicarlo?**

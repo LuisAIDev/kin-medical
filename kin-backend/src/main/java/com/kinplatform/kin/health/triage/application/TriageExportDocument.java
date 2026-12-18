@@ -33,7 +33,7 @@ public record TriageExportDocument(
                 results,
                 recommendation,
                 OffsetDateTime.now(),
-                "KIN Platform"
+                "KIN Medical"
         );
     }
 }

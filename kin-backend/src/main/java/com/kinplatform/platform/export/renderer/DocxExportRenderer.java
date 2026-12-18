@@ -158,7 +158,7 @@ public final class DocxExportRenderer implements ExportRenderer {
             p.setAlignment(ParagraphAlignment.CENTER);
             addRuns(
                     p,
-                    "Generado por KIN Platform — " + document.title() + " — "
+                    "Generado por KIN Medical — " + document.title() + " — "
                             + document.generatedAt().format(DATE),
                     8,
                     false,

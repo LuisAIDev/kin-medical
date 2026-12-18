@@ -23,7 +23,7 @@
 
     <artifactId>kin-backend</artifactId>
     <name>kin-backend</name>
-    <description>KIN Platform - Knowledge, Innovation &amp; Navigation API</description>
+    <description>KIN Medical - Knowledge, Innovation &amp; Navigation API</description>
 
     <licenses>
         <license>

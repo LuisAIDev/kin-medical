@@ -1,5 +1,5 @@
 # ============================================================
-# KIN Platform - TEST profile (Neon PostgreSQL)
+# KIN Medical - TEST profile (Neon PostgreSQL)
 # ============================================================
 # Sustituye a H2 como base de test; apunta a Neon con esquema kin_test
 # Las credenciales llegan por variables de entorno; nunca se versionan.

@@ -48,7 +48,7 @@ public final class PdfExportRenderer implements ExportRenderer {
         try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             Document pdf = new Document(PageSize.A4, 50, 50, 60, 60);
             PdfWriter writer = PdfWriter.getInstance(pdf, out);
-            writer.setPageEvent(new FooterEvent("Generado por KIN Platform — " + document.title()));
+            writer.setPageEvent(new FooterEvent("Generado por KIN Medical — " + document.title()));
             pdf.open();
             renderCover(pdf, document);
             for (ExportSection section : document.sections()) {

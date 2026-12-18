@@ -8,7 +8,7 @@
 
 Sesión intensiva de debugging y corrección de bugs de autenticación en KIN Medical. Se identificaron y corrigieron 6 bugs críticos que impedían a los usuarios usar la plataforma. El sistema de auth ahora es sólido, con cookies first-party, proxy Next.js y routing por capacidades (ADR-040).
 
-**Estado final:** ✅ KIN Medical funcional end-to-end. KIN Empresas sigue operativo.
+**Estado final:** ✅ KIN Medical funcional end-to-end.
 
 ---
 
@@ -52,7 +52,7 @@ Sesión intensiva de debugging y corrección de bugs de autenticación en KIN Me
 
 ### 3.5 Página /dashboard/settings rota
 - **Causa:** Falta de `ToastProvider` en el layout del dashboard.
-- **Fix:** Añadido `<ToastProvider>` al layout (idéntico a Empresas).
+- **Fix:** Añadido `<ToastProvider>` al layout del dashboard.
 - **Commit:** `a7c5ee4`.
 
 ### 3.6 Endpoint /notifications/counts con path incorrecto
@@ -92,13 +92,7 @@ Sesión intensiva de debugging y corrección de bugs de autenticación en KIN Me
 |---|---|---|
 | Backend | ✅ Live | `kin-backend-lwmy.onrender.com` |
 | Frontend Medical | ✅ Live (34 rutas) | `www.kin-platform-medical.com` |
-| Frontend Empresas | ✅ Live | `www.kin-platform.com` |
 | Base de datos | ✅ Neon PostgreSQL | (producción) |
-
-### Cuentas de prueba
-- **Paciente:** `luisgue.11@hotmail.com` (role=FREE, health_data_consent=true)
-- **Admin:** `lguerragonzalez42@gmail.com` (role=ADMIN)
-- **Ambas funcionan** en sus respectivos flujos.
 
 ---
 
@@ -107,12 +101,12 @@ Sesión intensiva de debugging y corrección de bugs de autenticación en KIN Me
 ### Corto plazo (esta semana)
 1. **Rotar credenciales** de Neon y Render.
 2. **Auditar 404 de documents** (verificar si persiste).
-3. **Lanzar campaña de marketing** con `docs/LINKEDIN_OUTREACH_MEDICOS.md`.
+3. **Lanzar campaña de marketing** con `LINKEDIN_OUTREACH_MEDICOS.md`.
 
 ### Medio plazo (próximas 2 semanas)
 4. **Auditoría de pre-lanzamiento** end-to-end (verificar todos los flujos).
 5. **Implementar dark mode completo** (V2).
-7. **Rediseñar KIN Empresas** con la misma identidad visual que Medical.
+7. **Rediseñar la identidad visual** de KIN Medical (V2).
 
 ### Largo plazo (mes 2+)
 8. **Funcionalidades B2B** (multi-tenant, dashboards institucionales).
@@ -124,7 +118,7 @@ Sesión intensiva de debugging y corrección de bugs de autenticación en KIN Me
 ## 7. Lecciones Aprendidas
 
 1. **Los bugs de autenticación son capas de cebolla.** Resolvimos 5 capas antes de llegar a la causa raíz real (validación de rol en el frontend).
-2. **La Constitución KIN funciona.** El agente reporta transparencia, se detiene cuando debe, y propone mejoras.
+2. **Los principios de colaboración funcionan.** El agente reporta transparencia, se detiene cuando debe, y propone mejoras.
 3. **Verificar el estado real vs. el reportado.** Varias veces el agente dijo "fix aplicado" pero no estaba en `main`.
 4. **Rotar credenciales después de manipulaciones.** Buena práctica de seguridad.
 5. **El dark mode no es prioridad.** Nunca bloquear el lanzamiento por features nice-to-have.
@@ -135,7 +129,7 @@ Sesión intensiva de debugging y corrección de bugs de autenticación en KIN Me
 
 Al retomar el proyecto:
 
-1. **Leer primero:** `docs/CONSTITUCION_KIN.md` y este documento.
+1. **Leer primero:** `README.md`, `README-LICENSING.md` y los ADRs médicos en `kin-docs/`.
 2. **Estado del código:** `git log --oneline -15` para ver el historial reciente.
 3. **Antes de tocar auth:** verificar que `c04c86c` sigue en `main`.
 4. **Si hay bug de login:** revisar cookies en DevTools → Application → Cookies.

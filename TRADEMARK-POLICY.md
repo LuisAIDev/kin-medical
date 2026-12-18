@@ -14,7 +14,7 @@ Titular de la Marca: **Luis Orlando Guerra González** (persona natural), en ade
 
 **Repositorios canónicos:**
 - KIN Medical: [https://github.com/LuisAIDev/kin-medical](https://github.com/LuisAIDev/kin-medical)
-- Proyecto KIN: [https://github.com/LuisAIDev/kin-platform](https://github.com/LuisAIDev/kin-platform)
+- Proyecto KIN Medical: [https://github.com/LuisAIDev/kin-medical](https://github.com/LuisAIDev/kin-medical)
 
 ---
 

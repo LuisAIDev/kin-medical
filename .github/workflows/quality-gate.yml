@@ -47,8 +47,8 @@ jobs:
         with:
           projectBaseDir: kin-backend
           args: >
-            -Dsonar.projectKey=kin-platform
-            -Dsonar.projectName=KIN Platform
+            -Dsonar.projectKey=kin-medical
+            -Dsonar.projectName=KIN Medical
             -Dsonar.sources=src/main/java
             -Dsonar.tests=src/test/java
             -Dsonar.java.binaries=target/classes

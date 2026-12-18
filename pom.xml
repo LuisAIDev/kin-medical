@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  KIN Platform - Parent POM
+  KIN Medical - Parent POM
   - packaging=pom (agregador)
   - Hereda de spring-boot-starter-parent 3.2.5
   - Centraliza: properties, dependencyManagement, pluginManagement, profiles
@@ -27,7 +27,7 @@
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>kin-platform</name>
-    <description>KIN Platform - Knowledge, Innovation &amp; Navigation API (Parent)</description>
+    <description>KIN Medical - Knowledge, Innovation &amp; Navigation API (Parent)</description>
 
     <licenses>
         <license>

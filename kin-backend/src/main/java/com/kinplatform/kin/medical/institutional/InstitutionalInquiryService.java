@@ -17,7 +17,7 @@ public class InstitutionalInquiryService {
     private final InstitutionalInquiryRepository repository;
     private final EmailSender emailSender;
 
-    @Value("${app.institutional.notification-email:contacto@kin-platform.com}")
+    @Value("${app.institutional.notification-email:contacto@kin-platform-medical.com}")
     private String notificationEmail;
 
     @Transactional

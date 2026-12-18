@@ -52,8 +52,8 @@ public class PatientStripeController {
         // Verificar que el paciente no tenga ya una suscripción activa al mismo plan
         // (opcional, según reglas de negocio)
 
-        var defaultSuccess = "https://kin-platform.com/dashboard/patient/plans?success=true";
-        var defaultCancel = "https://kin-platform.com/dashboard/patient/plans?canceled=true";
+        var defaultSuccess = "https://www.kin-platform-medical.com/dashboard/patient/plans?success=true";
+        var defaultCancel = "https://www.kin-platform-medical.com/dashboard/patient/plans?canceled=true";
 
         var response = stripeService.createCheckoutSession(
                 user.getId(),

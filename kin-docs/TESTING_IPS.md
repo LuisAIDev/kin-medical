@@ -3,7 +3,7 @@
 ## Alcance
 Formulario público de captura de leads IPS: `POST /api/v1/institutional/inquiries`
 (persiste en `institutional_inquiries`, auto-respuesta al solicitante y
-notificación interna a `contacto@kin-platform.com`).
+notificación interna a `contacto@kin-platform-medical.com`).
 
 ## Rate limiting (TAREA 1)
 El endpoint público está protegido por `RateLimitingFilter` con límite

@@ -30,7 +30,7 @@ estos componentes: todos pertenecen a sus respectivos autores y se distribuyen b
 propias licencias.
 
 Las versiones corresponden a las declaradas en `kin-backend/pom.xml`,
-`kin-frontend/package.json` y la configuración del repositorio al momento de este
+`kin-frontend-medical/package.json` y la configuración del repositorio al momento de este
 inventario. Las versiones gestionadas por el parent `spring-boot-starter-parent 3.2.5`
 no se repiten salvo cuando se fijan explícitamente.
 
@@ -59,7 +59,7 @@ no se repiten salvo cuando se fijan explícitamente.
 | Reactor Test | gestionada | Apache-2.0 | Tests de flujos reactivos |
 | Testcontainers (junit-jupiter, postgresql) | 1.21.4 | MIT | PostgreSQL real en tests |
 
-### 2.2 Frontend (`kin-frontend/package.json`)
+### 2.2 Frontend (`kin-frontend-medical/package.json`)
 
 | Componente | Versión | Licencia | Finalidad |
 |---|---|---|---|

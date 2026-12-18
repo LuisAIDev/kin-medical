@@ -34,7 +34,7 @@ class SmtpEmailSenderTest {
         ObjectProvider<JavaMailSender> provider = bf.getBeanProvider(JavaMailSender.class);
         sender = new SmtpEmailSender(provider, meterRegistry);
         ReflectionTestUtils.setField(sender, "from", "no-reply@kin.test");
-        ReflectionTestUtils.setField(sender, "fromName", "KIN Platform");
+        ReflectionTestUtils.setField(sender, "fromName", "KIN Medical");
         ReflectionTestUtils.setField(sender, "mailHost", "smtp.test.com");
         ReflectionTestUtils.setField(sender, "smtpAuth", true);
         ReflectionTestUtils.setField(sender, "mailUsername", "user");
@@ -97,8 +97,8 @@ class SmtpEmailSenderTest {
     @Test
     void remitente_deberiaIncluirNombreYEmail() throws Exception {
         ReflectionTestUtils.setField(sender, "smtpAuth", false);
-        ReflectionTestUtils.setField(sender, "from", "hola@kin-platform.com");
-        ReflectionTestUtils.setField(sender, "fromName", "KIN Platform");
+        ReflectionTestUtils.setField(sender, "from", "hola@kin-platform-medical.com");
+        ReflectionTestUtils.setField(sender, "fromName", "KIN Medical");
 
         final jakarta.mail.Message[] captured = new jakarta.mail.Message[1];
         when(mailSender.createMimeMessage()).thenReturn(new MimeMessage(Session.getInstance(new Properties())));
@@ -110,18 +110,18 @@ class SmtpEmailSenderTest {
                 .send(any(MimeMessage.class));
 
         sender.validate();
-        sender.sendVerificationEmail("destino@example.com", "Ana", "https://kin-platform.com/verify-email?token=abc");
+        sender.sendVerificationEmail("destino@example.com", "Ana", "https://kin-platform-medical.com/verify-email?token=abc");
 
         String fromHeader = captured[0].getFrom()[0].toString();
-        assertTrue(fromHeader.contains("KIN Platform"));
-        assertTrue(fromHeader.contains("hola@kin-platform.com"));
+        assertTrue(fromHeader.contains("KIN Medical"));
+        assertTrue(fromHeader.contains("hola@kin-platform-medical.com"));
     }
 
     @Test
     void fallbackAllowlist_conDominioEnWhitelist_deberiaPermitir() {
-        ReflectionTestUtils.setField(sender, "debugFallbackAllowlist", "@kin-platform.com, admin@kin.com");
+        ReflectionTestUtils.setField(sender, "debugFallbackAllowlist", "@kin-platform-medical.com, admin@kin.com");
 
-        assertTrue(sender.isFallbackAllowed("cualquiera@kin-platform.com"));
+        assertTrue(sender.isFallbackAllowed("cualquiera@kin-platform-medical.com"));
         assertTrue(sender.isFallbackAllowed("admin@kin.com"));
         assertFalse(sender.isFallbackAllowed("luisgue.11@hotmail.com"));
     }

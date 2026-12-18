@@ -51,8 +51,7 @@ Si contribuye en nombre de una empresa, confirme que está autorizado a aceptar 
   con AGPL-3.0 y con la vía comercial.
 - No incluya secretos, credenciales ni datos de pacientes reales en el código, tests,
   issues o capturas.
-- Documente decisiones relevantes (por ejemplo, con un ADR en `kin-docs/adr`).
-- Respeten los principios de la Constitución KIN (`docs/CONSTITUCION_KIN.md`).
+- Documente decisiones relevantes (por ejemplo, con un ADR en `kin-docs/`).
 
 ---
 

@@ -3,7 +3,7 @@
 ### Backend
 
 - **Archivo con el método generateWhatsAppLink:**
-  `C:\Users\Lenovo\proyecto-kin\kin-backend\src\main\java\com\kinplatform\kin\health\telemedicine\api\TelemedicineController.java`
+  `kin-backend/src/main/java/com/kinplatform/kin/health/telemedicine/api/TelemedicineController.java`
 - **Línea del @PostMapping:** línea 205
   `@PostMapping("/patient/messages/{messageId}/whatsapp-link")`
 - **@RequestMapping de la clase controller (líneas 55-58):**
@@ -21,7 +21,7 @@
 
 - **Ruta exacta que llama el frontend:**
   `/api/v1/patient/messages/${messageId}/whatsapp-link`
-- **Archivo y línea:** `C:\Users\Lenovo\proyecto-kin\kin-frontend-medical\src\components\telemedicine\ChatView.tsx`, línea 84
+- **Archivo y línea:** `kin-frontend-medical/src/components/telemedicine/ChatView.tsx`, línea 84
   `const res = await fetch(`/api/v1/patient/messages/${messageId}/whatsapp-link`, {`
 
 ### Comparación

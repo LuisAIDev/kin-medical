@@ -1,5 +1,5 @@
 # ============================================================
-# KIN Platform - Spring Boot Configuration
+# KIN Medical - Spring Boot Configuration
 # ============================================================
 
 server:
@@ -573,7 +573,7 @@ app:
 
 # -----------------------------------------------------------
 # Frontend Medical (KIN Medical) — base URL para enlaces públicos.
-# El dominio Medical es independiente del de Empresas (app.frontend.base-url);
+# El dominio Medical es la base URL de este despliegue;
 # se usa para construir los enlaces de compartición de triaje.
 # -----------------------------------------------------------
 medical:

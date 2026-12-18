@@ -226,7 +226,7 @@ export default function PhysicianApplicationWidget() {
             className="mt-0.5"
           />
           <span>
-            Acepto los términos de uso de KIN Platform para profesionales de salud y confirmo que la
+            Acepto los términos de uso de KIN Medical para profesionales de salud y confirmo que la
             información proporcionada (incluyendo mi cédula profesional) es veraz.
           </span>
         </label>

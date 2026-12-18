@@ -2,7 +2,7 @@
 # Smoke test para KIN Billing (Dia 9)
 # Uso: bash kin-backend/smoke-test.sh
 BASE_URL="https://kin-backend-lwmy.onrender.com/api/v1"
-FRONT_URL="https://kin-platform.com"
+FRONT_URL="https://www.kin-platform-medical.com"
 
 echo "=== Smoke Test KIN Billing ==="
 

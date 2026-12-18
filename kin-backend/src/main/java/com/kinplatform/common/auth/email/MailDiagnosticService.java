@@ -51,7 +51,7 @@ public class MailDiagnosticService {
     @Value("${app.mail.from:}")
     private String from;
 
-    @Value("${app.mail.from-name:KIN Platform}")
+    @Value("${app.mail.from-name:KIN Medical}")
     private String fromName;
 
     @Value("${app.mail.diagnostic-to:}")

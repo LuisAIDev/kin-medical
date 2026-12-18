@@ -1,4 +1,4 @@
-# Guía de Recuperación — KIN Platform
+# Guía de Recuperación — KIN Medical
 
 ## Principios
 

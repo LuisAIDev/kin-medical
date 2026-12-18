@@ -26,7 +26,7 @@ updates:
 
   # Frontend npm
   - package-ecosystem: "npm"
-    directory: "/kin-frontend"
+    directory: "/kin-frontend-medical"
     schedule:
       interval: "weekly"
       day: "monday"
@@ -63,7 +63,7 @@ updates:
       - "dependencies"
 
   - package-ecosystem: "docker"
-    directory: "/kin-frontend"
+    directory: "/kin-frontend-medical"
     schedule:
       interval: "monthly"
     labels:

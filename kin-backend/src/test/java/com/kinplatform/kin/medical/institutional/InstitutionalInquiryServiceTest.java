@@ -25,7 +25,7 @@ class InstitutionalInquiryServiceTest {
         repository = mock(InstitutionalInquiryRepository.class);
         emailSender = mock(EmailSender.class);
         service = new InstitutionalInquiryService(repository, emailSender);
-        ReflectionTestUtils.setField(service, "notificationEmail", "contacto@kin-platform.com");
+        ReflectionTestUtils.setField(service, "notificationEmail", "contacto@kin-platform-medical.com");
     }
 
     @Test
@@ -44,7 +44,7 @@ class InstitutionalInquiryServiceTest {
         assertEquals(InstitutionalInquiry.InquiryStatus.PENDING, saved.getStatus());
         verify(repository).save(any(InstitutionalInquiry.class));
         verify(emailSender).sendInstitutionalInquiryAutoReply(eq("ana@clinica.com"), eq("Ana"));
-        verify(emailSender).sendInstitutionalInquiryNotification(eq("contacto@kin-platform.com"), anyString());
+        verify(emailSender).sendInstitutionalInquiryNotification(eq("contacto@kin-platform-medical.com"), anyString());
     }
 
     @Test

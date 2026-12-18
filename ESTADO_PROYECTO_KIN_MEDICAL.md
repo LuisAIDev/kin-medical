@@ -1,7 +1,7 @@
 # Estado del Proyecto KIN Medical
 **Fecha de Auditoría:** 11 de Septiembre de 2026
 **Auditado por:** Senior Full-Stack Engineer / Auditor Técnico
-**Repositorio:** https://github.com/LuisAIDev/kin-platform
+**Repositorio:** https://github.com/LuisAIDev/kin-medical
 
 ---
 
@@ -156,9 +156,8 @@ KIN Medical es una plataforma SaaS B2B para el sector salud que permite a médic
 // GUARANTEED_ORIGINS incluye:
 - https://www.kin-platform-medical.com
 - https://kin-platform-medical.com
-- https://kin-frontend-medical-*.vercel.app
-- https://*.vercel.app
-// Usa allowedOriginPatterns (no allowedOrigins) para soportar wildcards
+- https://kin-frontend-medical.vercel.app
+// Usa allowedOriginPatterns (no allowedOrigins) y no permite *.vercel.app genérico
 // allowedHeaders: List.of("*") para permitir todos los headers
 ```
 
@@ -167,7 +166,7 @@ KIN Medical es una plataforma SaaS B2B para el sector salud que permite a médic
 |---|---|
 | `NEXT_PUBLIC_API_URL` | `https://kin-backend-lwmy.onrender.com/api/v1` |
 | `SPRING_PROFILES_ACTIVE` | `render,shadow` |
-| `ALLOWED_ORIGINS` | `https://kin-frontend.onrender.com,https://kin-platform.com` |
+| `ALLOWED_ORIGINS` | `http://localhost:3000,https://www.kin-platform-medical.com` |
 | `MEDICAL_FRONTEND_BASE_URL` | `https://www.kin-platform-medical.com` |
 
 ---
@@ -197,7 +196,7 @@ KIN Medical es una plataforma SaaS B2B para el sector salud que permite a médic
 ## 7. Tareas Pendientes / Roadmap
 
 ### 7.1 Prioridad Alta
-- [ ] **Rediseño de KIN Empresas** (`kin-frontend`) para mantener consistencia visual con KIN Medical
+- [ ] **Completar el rediseño visual de KIN Medical** en las pantallas pendientes
 - [ ] **Verificar backend build** (`mvn clean package`) en entorno local o CI
 - [ ] **Mejorar la validación de cédulas** — Integrar APIs de Registraduría/Secretaría de Salud (Opción B del plan original)
 - [ ] **Tests E2E del flujo completo de registro** — Paciente y médico con Playwright
@@ -209,7 +208,7 @@ KIN Medical es una plataforma SaaS B2B para el sector salud que permite a médic
 - [ ] **Portal médico** — Mejoras en la experiencia de seguimiento
 
 ### 7.3 Observaciones y Discrepancias
-- ⚠️ **Ruta `ALLOWED_ORIGINS` en `render.yaml`** está en `https://kin-frontend.onrender.com,https://kin-platform.com` pero no incluye `https://www.kin-platform-medical.com` ni los dominios Vercel. El `GUARANTEED_ORIGINS` en `SecurityConfig.java` cubre esto, pero el valor en Render debería actualizarse si se despliega en nuevos dominios.
+- ⚠️ **Variable `ALLOWED_ORIGINS` en Render:** debe incluir `https://www.kin-platform-medical.com`. El valor por defecto de `application-prod.properties` y `GUARANTEED_ORIGINS` en `SecurityConfig.java` ya apuntan al dominio médico; los dominios antiguos de KIN Platform fueron retirados.
 - ⚠️ **La ruta `/auth/verify-email`** en el frontend se resuelve a `/verify-email` (grupo `(auth)` no afecta URL). Se creó un wrapper en `/auth/verify-email` para compatibilidad. Verificar que el backend de correo envíe el enlace correcto.
 - ⚠️ **El `next.config.ts`** solo tiene rewrite para `/api/medical/:path*`. No hay rewrite para `/api/auth/*`, lo que significa que las llamadas del frontend a `/api/auth/verify-email` van directamente al backend. Verificar que el `API_URL` en `api.ts` esté correctamente configurado.
 
@@ -314,7 +313,7 @@ cd kin-backend && git push origin main
 ### 8.4 Reglas de Desarrollo
 
 - **NO tocar el backend** salvo que se indique explícitamente (solo añadir endpoints).
-- **NO modificar `kin-frontend`** (Empresas) salvo que se indique.
+- **Mantener el alcance exclusivamente médico:** no reincorporar `kin-frontend/` ni `kin-database/`.
 - **Mantener la paleta de colores** `medical-*` (azul) y `accent-*` (verde).
 - **Todos los CTAs y formularios** deben mantener funcionalidad intacta.
 - **Build debe pasar** (`npm run build → BUILD SUCCESS`) antes de cualquier commit.

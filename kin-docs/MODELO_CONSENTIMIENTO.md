@@ -9,7 +9,7 @@
 **Título del estudio:** Piloto de validación de KIN Health (triaje digital,
 diagnóstico diferencial, dashboard de salud, portal médico y telemedicina).
 
-**Organización responsable:** KIN Platform (contacto: soporte@kin-platform.com).
+**Organización responsable:** KIN Medical (contacto: soporte@kin-platform-medical.com).
 
 ### 1. Propósito
 
@@ -53,7 +53,7 @@ el marco del piloto (en el caso de los médicos, los datos de sus pacientes).
 
 ### 7. Contacto
 
-Para cualquier duda sobre el piloto o mis datos: soporte@kin-platform.com.
+Para cualquier duda sobre el piloto o mis datos: soporte@kin-platform-medical.com.
 
 ---
 
