@@ -41,10 +41,19 @@ apoyo documental, nunca para diagnosticar ni decidir tratamientos.
 - **Triaje digital y diagnóstico diferencial:** herramientas informativas deterministas,
   con catálogos clínicos y validaciones en Java.
 - **Telemedicina:** mensajería cifrada, citas y salas de videollamada.
+  Videollamada integrada con Jitsi Meet.
 - **Seguimiento, agenda y documentos clínicos:** planes, tareas, disponibilidad,
   documentos compartidos y centro documental del paciente.
 - **Historia clínica electrónica (HCE):** encuentros, órdenes médicas y flujo clínico
   estructurado.
+- **Interoperabilidad FHIR R4 / RDA Colombia:** módulo `kin.interop` con mapeo de Patient,
+  Encounter y Observation a HL7 FHIR R4 (HAPI FHIR 7.6.1), perfil RDA Colombia
+  (Bundle + Composition), cliente IHCE con OAuth2/Entra ID y persistencia de envíos
+  (tabla `interop_submissions`, migración V87). Preparado para la Resolución 1888 de 2025.
+- **Administración médica:** panel `/dashboard/admin` con verificación de médicos (cédula
+  y especialidad), gestión de usuarios registrados de la vertical médica y métricas
+  agregadas (pacientes, médicos activos, citas activas, verificaciones pendientes).
+  Roles: ADMIN, MEDICAL_ADMIN (capacidad derivada).
 - **IA asistencial:** resúmenes, organización, explicación y redacción sobre datos
   existentes; sin diagnósticos ni recomendaciones clínicas automáticas.
 - **Automatizaciones deterministas:** reglas condicionales escritas en Java para generar
@@ -67,7 +76,9 @@ kin-frontend-medical/        Next.js 16 + React 19 + TypeScript + Tailwind
 kin-backend/                 Spring Boot 3 + Java 17 + PostgreSQL + Flyway
             │
             ├── com.kinplatform.common.*   Identidad, seguridad, auditoría y servicios compartidos
+            │   └── com.kinplatform.common.medicaladmin.* → administración médica (métricas, usuarios, verificación de médicos)
             ├── com.kinplatform.kin.*      Dominio clínico, HCE, triaje, telemedicina, RIPS/MIPRES
+            │   └── com.kinplatform.kin.interop.* → interoperabilidad FHIR/RDA (mappers, perfil RDA, cliente IHCE, orquestador)
             └── com.kinplatform.platform.* Subconjunto técnico incluido por dependencia de compilación
 kin-license-generator/       Utilidad de generación de licencias
 kin-docs/, docs/             Documentación médica, ADRs y guías operativas
@@ -147,6 +158,7 @@ Documentos principales:
 - [`COMMERCIAL-LICENSE.md`](COMMERCIAL-LICENSE.md) — vía comercial
 - [`BILLING-DISCLAIMER.md`](BILLING-DISCLAIMER.md) — facturación y servicios de terceros
 - [`NOTICE`](NOTICE) — atribución de componentes de terceros
+- [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) — avisos de terceros
 - [`TRADEMARK-POLICY.md`](TRADEMARK-POLICY.md) — uso de la marca
 - [`CLA.md`](CLA.md) y [`CONTRIBUTING.md`](CONTRIBUTING.md) — contribuciones
 - [`SECURITY.md`](SECURITY.md) — divulgación responsable
@@ -173,6 +185,16 @@ no incluye credenciales reales de producción. Consulte
 - [`kin-docs/GUIA_RECUPERACION.md`](kin-docs/GUIA_RECUPERACION.md)
 - [`kin-docs/TECH_DEBT.md`](kin-docs/TECH_DEBT.md) — deuda técnica conocida
 - ADRs médicos y compartidos en `kin-docs/`
+
+---
+
+## Cumplimiento normativo (Colombia)
+
+- **Ley 1581 de 2012 (Habeas Data)** — consentimiento, exportación, rectificación y
+  supresión (endpoints ARCO).
+- **Resolución 1888 de 2025** — Resumen Digital de Atención (RDA) sobre HL7 FHIR R4.
+- **Resolución 2275 y RIPS/MIPRES** — facturación y autorizaciones en salud.
+- **Resolución 1995 de 1999** — historia clínica electrónica.
 
 ---
 
