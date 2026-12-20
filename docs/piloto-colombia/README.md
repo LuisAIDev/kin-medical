@@ -55,7 +55,7 @@ Validar, en condiciones reales y con supervisión clínica, que KIN Medical pued
 | Médicos | 2–3 | Médicos generales con supervisión de especialista |
 | Pacientes | 40–60 | Adultos y población general, con consentimiento informado |
 | Duración | 6 meses | Incluye preparación, operación y evaluación |
-| Modalidad | On-premise en la IPS | Docker + Caddy TLS; ver `README_ON_PREMISE.md` |
+| Modalidad | On-premise en la IPS | Docker + Caddy TLS; ver [`README_ON_PREMISE.md`](../../README_ON_PREMISE.md) |
 | Interoperabilidad | FHIR R4 / RDA | Perfil RDA Colombia y Bundle FHIR del módulo `kin.interop` |
 
 > El piloto técnico inicial descrito en `kin-docs/BRIEF_PILOTO.md` (10–20 pacientes, 2–3 médicos, 4 semanas) se usa como **piloto de usabilidad**. El piloto Colombia de 6 meses es la siguiente etapa: más pacientes, más municipios y evaluación de impacto.
@@ -125,23 +125,23 @@ KIN Medical **no está listo para producción a gran escala**. Las brechas relev
 
 ## 7. Cómo usar este paquete
 
-1. **Con la IPS:** empezar por `01-ips-piloto.md` y `08-cronograma-6-meses.md`.
-2. **Con HISP Colombia:** enviar `02-alianza-hisp-dhis2.md` y el anexo técnico de FHIR.
-3. **Con OpenMRS/PECET:** enviar `03-alianza-openmrs.md` y el protocolo de validación clínica.
-4. **Con OHS-SF:** enviar `04-carta-intencion-ohs-sf.md`.
-5. **Con DPGA:** usar `05-registro-dpga.md` como autoevaluación previa a la nominación.
-6. **Con Digital Square:** usar `06-aplicacion-digital-square.md` como nota de concepto.
-7. **Con la universidad:** usar `07-metricas-piloto.md` y `08-cronograma-6-meses.md` para el protocolo de evaluación.
+1. **Con la IPS:** empezar por [`01-ips-piloto.md`](01-ips-piloto.md) y [`08-cronograma-6-meses.md`](08-cronograma-6-meses.md).
+2. **Con HISP Colombia:** enviar [`02-alianza-hisp-dhis2.md`](02-alianza-hisp-dhis2.md) y la [sección 7 — Evidencia técnica en el repositorio](02-alianza-hisp-dhis2.md#7-evidencia-técnica-en-el-repositorio).
+3. **Con OpenMRS/PECET:** enviar [`03-alianza-openmrs.md`](03-alianza-openmrs.md) y el protocolo de validación clínica.
+4. **Con OHS-SF:** enviar [`04-carta-intencion-ohs-sf.md`](04-carta-intencion-ohs-sf.md).
+5. **Con DPGA:** usar [`05-registro-dpga.md`](05-registro-dpga.md) como autoevaluación previa a la nominación.
+6. **Con Digital Square:** usar [`06-aplicacion-digital-square.md`](06-aplicacion-digital-square.md) como nota de concepto.
+7. **Con la universidad:** usar [`07-metricas-piloto.md`](07-metricas-piloto.md) y [`08-cronograma-6-meses.md`](08-cronograma-6-meses.md) para el protocolo de evaluación.
 
 ---
 
 ## 8. Próximas 3 acciones (semana 1)
 
-1. **Contactar a HISP Colombia** con `02-alianza-hisp-dhis2.md`: enviar el correo del anexo 11 a `mgarcia@hispcolombia.org` y solicitar una reunión técnica de 60 minutos.
-2. **Escribir a PECET/UdeA (o a una universidad aliada)** con `03-alianza-openmrs.md`: proponer una reunión académica y un protocolo de validación clínica con comité de ética.
-3. **Registrarte en la DPGA** y completar la autoevaluación con `05-registro-dpga.md`: usar la herramienta de elegibilidad ([digitalpublicgoods.net/eligibility](https://digitalpublicgoods.net/eligibility)) y cerrar las brechas 9B/9C antes de nominar.
+1. **Contactar a HISP Colombia** con [02-alianza-hisp-dhis2.md](02-alianza-hisp-dhis2.md): enviar el correo de la [sección 11 — Borrador de correo](02-alianza-hisp-dhis2.md#11-borrador-de-correo-de-contacto) a `mgarcia@hispcolombia.org` y solicitar una reunión técnica de 60 minutos.
+2. **Escribir a PECET/UdeA (o a una universidad aliada)** con [`03-alianza-openmrs.md`](03-alianza-openmrs.md): proponer una reunión académica y un protocolo de validación clínica con comité de ética.
+3. **Registrarte en la DPGA** y completar la autoevaluación con [`05-registro-dpga.md`](05-registro-dpga.md): usar la herramienta de elegibilidad ([digitalpublicgoods.net/eligibility](https://digitalpublicgoods.net/eligibility)) y cerrar las brechas 9B/9C antes de nominar.
 
-> Acción adicional recomendada para la semana 2: enviar `04-carta-intencion-ohs-sf.md` a `membership@ohs.foundation`.
+> Acción adicional recomendada para la semana 2: enviar [`04-carta-intencion-ohs-sf.md`](04-carta-intencion-ohs-sf.md) a `membership@ohs.foundation`.
 
 ---
 
