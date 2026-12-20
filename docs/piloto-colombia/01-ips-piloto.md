@@ -38,11 +38,13 @@ El nivel II permite medir algo concreto: **cuántos traslados y remisiones se ev
 | Distancia a la capital departamental | 2–6 horas por carretera | Los traslados son costosos y clínicamente relevantes |
 | Categoría municipal | Municipios de categoría 3–5 (Ley 617 de 2000) | Menor capacidad institucional y mayor brecha de especialistas |
 | Contexto | Municipio no capital, con presencia de población rural dispersa | Mayor impacto potencial de telemedicina |
-| Conectividad | 4G/LTE estable en la sede; ancho de banda ≥ 5 Mbps simétrico; latencia < 150 ms | KIN usa videollamada Jitsi y API REST; no requiere fibra |
+| Conectividad | **Mínima:** 1 Mbps simétrico y latencia < 500 ms (triaje, mensajería, HCE). **Recomendada:** 5 Mbps simétrico y latencia < 150 ms (videollamada Jitsi 720p). **Fallback:** si la videollamada falla, audio por Jitsi o llamada telefónica; el triaje y la mensajería siguen operando | KIN usa videollamada Jitsi y API REST; no requiere fibra |
 | Energía | Planta eléctrica o UPS en la sede | Continuidad del servicio |
 | Idiomas | Español | El catálogo de triaje está en español |
 
 > **Nota:** no se requieren nombres de municipios en esta fase. La selección debe basarse en datos verificables (DANE, MinSalud, secretaría de salud departamental), no en percepciones.
+
+> **Nota sobre conectividad rural:** en municipios apartados de Colombia es común tener ≥ 5 Mbps de bajada y < 2 Mbps de subida. El triaje determinista, la mensajería y la HCE funcionan con 1 Mbps simétrico; solo la videollamada requiere ancho de banda estable en ambas direcciones. Si la IPS no puede garantizar video, el piloto puede operar en modo **triaje + mensajería + audio** sin bloquear el arranque.
 
 ---
 
@@ -84,15 +86,29 @@ Se propone una matriz de 100 puntos. La IPS debe alcanzar **≥ 70 puntos** y no
 | 1 | Necesidad clínica | 25 | Traslados, tiempo de remisión, brecha de especialistas, población rural | Datos de la IPS, secretaría de salud, DANE |
 | 2 | Liderazgo y compromiso | 20 | Gerente y director médico dispuestos a participar; contraparte técnica designada | Acta de intención, entrevistas |
 | 3 | Gobernanza de datos y ética | 20 | Política de datos, consentimiento, comité de ética, capacidad de firmar acuerdo | Documentos legales |
-| 4 | Conectividad e infraestructura | 15 | 4G/LTE, ancho de banda, UPS, servidor o VM para on-premise | Prueba de velocidad, inventario TI |
+| 4 | Conectividad e infraestructura | 15 | 4G/LTE, ancho de banda (mínimo 1 Mbps simétrico), UPS, servidor o VM para on-premise | Prueba de velocidad, inventario TI |
 | 5 | Interoperabilidad | 10 | Uso de DHIS2, OpenMRS u otro sistema; disposición a compartir datos agregados | Entrevista TI |
 | 6 | Sostenibilidad | 10 | Capacidad de continuar tras el piloto; modelo de financiamiento | Plan de la IPS |
 
-### 5.1 Criterios eliminatorios
+### 5.1 Regla de puntuación
+
+Cada criterio se puntúa con cinco niveles: **0% (no cumple)**, **25% (cumple mínimamente)**, **50% (cumple parcialmente)**, **75% (cumple sustancialmente)** y **100% (cumple plenamente con evidencia)**. El puntaje del criterio se multiplica por su peso y la puntuación final es la suma de los criterios ponderados.
+
+Para los tres criterios de mayor peso se define un ancla cualitativa que reduce la subjetividad entre evaluadores:
+
+| Criterio | 100% (peso completo) | 50% | 0% |
+|---|---|---|---|
+| **1. Necesidad clínica (25)** | Remisión > 6 h, > 30% de remisiones evitables, sin especialista permanente en medicina interna, pediatría, ginecología o psiquiatría | Remisión 3–6 h, 15–30% de remisiones evitables | Sin datos o sin necesidad demostrada |
+| **2. Liderazgo y compromiso (20)** | Gerente y director médico firman carta de intención y designan líder clínico y líder técnico | Gerente o director firma carta, sin líderes designados | Sin carta ni contacto con la gerencia |
+| **3. Gobernanza de datos y ética (20)** | Política de tratamiento de datos publicada, comité de ética o de historias clínicas activo, disposición a firmar acuerdo de tratamiento | Política en borrador o comité informal sin actas | Sin política ni comité |
+
+Los criterios 4 a 6 se puntúan con la escala general de cinco niveles sin ancla específica.
+
+### 5.2 Criterios eliminatorios
 
 - No tiene representante legal identificable o está en proceso de liquidación.
 - No puede garantizar consentimiento informado de pacientes.
-- No tiene conectividad mínima ni alternativa (p. ej., satelital) en la sede.
+- No tiene conectividad mínima (1 Mbps simétrico y latencia < 500 ms) ni alternativa (p. ej., satelital) en la sede.
 - No acepta despliegue on-premise ni auditoría de seguridad.
 - No designa un responsable clínico y un responsable técnico.
 
@@ -117,7 +133,8 @@ Marcar con `Sí` / `No` / `Parcial`:
 - [ ] Está dispuesta a registrar datos de traslados y tiempos de atención.
 
 ### 6.3 Técnico
-- [ ] Conectividad ≥ 5 Mbps simétrico y latencia < 150 ms.
+- [ ] Conectividad mínima: 1 Mbps simétrico y latencia < 500 ms (triaje, mensajería, HCE).
+- [ ] Capacidad de videollamada Jitsi (recomendado 5 Mbps simétrico) o plan de respaldo a audio/llamada telefónica.
 - [ ] UPS o planta eléctrica.
 - [ ] Servidor físico o VM con 2 vCPU / 4 GB RAM / 40 GB disco (ver `README_ON_PREMISE.md`).
 - [ ] Posibilidad de abrir 443/TCP y configurar DNS.
@@ -180,6 +197,16 @@ Documento mínimo:
 - Métricas y reportes.
 - Causales de terminación.
 - Vigencia y renovación.
+
+#### Ciclo de vida de los datos
+
+- **Residencia:** los datos clínicos viven en el servidor de la IPS (on-premise). No salen a ningún SaaS sin consentimiento explícito de la IPS.
+- **Backups:** el volumen `kin_pgdata` (PostgreSQL) y el volumen `kin_documents` (documentos clínicos) se respaldan periódicamente. Frecuencia recomendada: diaria con retención de 30 días. La IPS designa un responsable de backups y documenta su ubicación.
+- **Backups de terceros:** si la IPS contrata un proveedor de backups externo, es responsabilidad de la IPS y debe regirse por su propia política de datos personales.
+- **Entrega al finalizar el piloto:** la IPS puede exportar todos sus datos en formato **FHIR R4 / JSON** y **CSV** (mecanismo de exportación ya implementado). KIN entrega un archivo comprimido con la base de datos y los documentos en un plazo máximo de **30 días** desde la firma del acta de cierre.
+- **Borrado al finalizar el piloto:** si la IPS no requiere conservar los datos, KIN elimina los volúmenes `kin_pgdata` y `kin_documents` en un plazo de **15 días** tras la firma del acta de cierre y emite un certificado de borrado.
+- **Terminación anticipada:** los mismos mecanismos de entrega y borrado aplican con **30 días de preaviso**.
+- **Datos agregados para investigación o informes:** los datos agregados sin identificadores personales (PII) que KIN quiera usar para publicaciones o informes requieren consentimiento explícito de la IPS y anonimización documentada.
 
 ### Paso 6 — Arranque (mes 2)
 
